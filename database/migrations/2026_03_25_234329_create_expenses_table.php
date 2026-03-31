@@ -17,9 +17,11 @@ return new class extends Migration
             $table->decimal('amount', 10, 2);
             $table->text('description');
             $table->string('receipt_no')->unique()->nullable();
-            $table->foreignId('approved_by')->constrained('users')->nullable();
+            $table->foreignId('approved_by')->nullable()->constrained('users');
             $table->date('expense_date');
             $table->timestamps();
+
+            $table->foreignId('budget_id')->constrained('budgets')->onDelete('cascade');
 
             $table->index(['category', 'expense_date']);
         });

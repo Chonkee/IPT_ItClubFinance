@@ -17,6 +17,7 @@ class Expense extends Model
         'receipt_no',
         'approved_by',
         'expense_date',
+        'budget_id',
     ];
 
     protected function casts(): array

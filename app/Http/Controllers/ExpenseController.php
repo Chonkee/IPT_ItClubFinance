@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Expense;
 
 class ExpenseController extends Controller
 {
@@ -11,7 +12,10 @@ class ExpenseController extends Controller
      */
     public function index()
     {
-        //
+        $expenses = Expense::latest()->paginate(15);
+        $totalExpenses = Expense::sum('amount');
+
+        return view('expenses.index', compact('expenses', 'totalExpenses'));
     }
 
     /**
@@ -19,7 +23,7 @@ class ExpenseController extends Controller
      */
     public function create()
     {
-        //
+        return view('expenses.create');
     }
 
     /**
@@ -43,7 +47,8 @@ class ExpenseController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $expense = Expense::findOrFail($id);
+        return view('expenses.edit', compact('expense'));
     }
 
     /**

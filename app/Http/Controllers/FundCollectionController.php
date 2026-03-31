@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\FundCollection;
+use App\Models\Member;
 
 class FundCollectionController extends Controller
 {
@@ -11,7 +13,9 @@ class FundCollectionController extends Controller
      */
     public function index()
     {
-        //
+        $collections = FundCollection::with('member')->latest()->paginate(15);
+        $totalCollections = FundCollection::sum('amount');
+        return view('fund-collections.index', compact('collections', 'totalCollections'));
     }
 
     /**
@@ -19,7 +23,8 @@ class FundCollectionController extends Controller
      */
     public function create()
     {
-        //
+        $members = Member::all();
+        return view('fund-collections.create', compact('members'));
     }
 
     /**
@@ -43,7 +48,9 @@ class FundCollectionController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $collection = FundCollection::findOrFail($id);
+        $members = Member::all();
+        return view('fund-collections.edit', compact('collection', 'members'));
     }
 
     /**

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\FundCollection;
 use App\Models\Member;
+use Illuminate\Support\Facades\Auth;
 
 class FundCollectionController extends Controller
 {
@@ -32,7 +33,19 @@ class FundCollectionController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'member_id' => 'required|exists:members,id',
+            'amount' => 'required|numeric|min:0',
+            'type' => 'nullable|string',
+            'description' => 'nullable|string',
+            'collected_at' => 'nullable|date',
+        ]);
+
+        $data['collected_by'] = Auth::id();
+
+        FundCollection::create($data);
+
+        return redirect()->route('fund-collections.index')->with('success', 'Collection recorded.');
     }
 
     /**
@@ -40,7 +53,8 @@ class FundCollectionController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $collection = FundCollection::with('member', 'collector')->findOrFail($id);
+        return view('fund-collections.show', compact('collection'));
     }
 
     /**
@@ -58,7 +72,19 @@ class FundCollectionController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $collection = FundCollection::findOrFail($id);
+
+        $data = $request->validate([
+            'member_id' => 'required|exists:members,id',
+            'amount' => 'required|numeric|min:0',
+            'type' => 'nullable|string',
+            'description' => 'nullable|string',
+            'collected_at' => 'nullable|date',
+        ]);
+
+        $collection->update($data);
+
+        return redirect()->route('fund-collections.index')->with('success', 'Collection updated.');
     }
 
     /**
@@ -66,6 +92,9 @@ class FundCollectionController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $collection = FundCollection::findOrFail($id);
+        $collection->delete();
+
+        return redirect()->route('fund-collections.index')->with('success', 'Collection deleted.');
     }
 }

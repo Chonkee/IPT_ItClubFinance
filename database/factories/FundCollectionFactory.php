@@ -19,7 +19,7 @@ class FundCollectionFactory extends Factory
         return [
             'member_id' => \App\Models\Member::factory(),
             'amount' => fake()->randomFloat(2, 100, 2000),
-            'type' => fake()->randomElement(['Dues', 'Donation', 'Event']),
+            'type' => fake()->randomElement(['dues', 'donation', 'event']),
             'description' => fake()->sentence(),
             'collected_by' => \App\Models\User::factory(),
             'collected_at' => fake()->dateTimeBetween('-1 year', 'now'),

@@ -31,7 +31,17 @@ class ExpenseController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'category' => 'required|string|max:255',
+            'amount' => 'required|numeric|min:0.01',
+            'expense_date' => 'required|date',
+            'description' => 'nullable|string',
+            'budget_id' => 'nullable|exists:budgets,id',
+        ]);
+
+        Expense::create($validated);
+
+        return redirect()->route('expenses.index')->with('success', 'Expense created successfully.');
     }
 
     /**
@@ -39,7 +49,8 @@ class ExpenseController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $expense = Expense::findOrFail($id);
+        return view('expenses.show', compact('expense'));
     }
 
     /**
@@ -56,7 +67,19 @@ class ExpenseController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $expense = Expense::findOrFail($id);
+
+        $validated = $request->validate([
+            'category' => 'required|string|max:255',
+            'amount' => 'required|numeric|min:0.01',
+            'expense_date' => 'required|date',
+              'description' => 'nullable|string',
+              'budget_id' => 'nullable|exists:budgets,id',
+        ]);
+
+        $expense->update($validated);
+
+        return redirect()->route('expenses.index')->with('success', 'Expense updated successfully.');
     }
 
     /**
@@ -64,6 +87,9 @@ class ExpenseController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $expense = Expense::findOrFail($id);
+        $expense->delete();
+
+        return redirect()->route('expenses.index')->with('success', 'Expense deleted successfully.');
     }
 }

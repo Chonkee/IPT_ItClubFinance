@@ -18,12 +18,9 @@ class Member extends Model
         'status',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'status' => 'string',
-        ];
-    }
+    protected $casts = [
+        'status' => 'string',
+    ];
 
     public function user()
     {

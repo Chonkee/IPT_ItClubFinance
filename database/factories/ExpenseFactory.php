@@ -23,7 +23,11 @@ class ExpenseFactory extends Factory
             'receipt_no' => 'REC' . fake()->unique()->numberBetween(1000, 9999),
             'approved_by' => \App\Models\User::factory(),
             'expense_date' => fake()->dateTimeBetween('-1 year', 'now'),
-            'budget_id' => \App\Models\Budget::factory(),
+            'budget_id' => function () {
+                return \App\Models\Budget::count()
+                    ? \App\Models\Budget::inRandomOrder()->first()->id
+                    : \App\Models\Budget::factory();
+            },
         ];
     }
 }

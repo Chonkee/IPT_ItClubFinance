@@ -2,12 +2,16 @@
 
 namespace App\Jobs;
 
+use App\Mail\DuesReceiptMail;
+use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Mail;
 
 class SendDuesReceipt implements ShouldQueue
 {
-    use Queueable;
+    use Dispatchable, Queueable, SerializesModels;
 
     /**
      * Create a new job instance.

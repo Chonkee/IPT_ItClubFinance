@@ -3,6 +3,9 @@
 namespace App\Observers;
 
 use App\Models\FundCollection;
+use App\Models\FundLog;
+use App\Models\FundSummary;
+use App\Jobs\SendDuesReceipt;
 
 class FundCollectionObserver
 {
@@ -23,6 +26,9 @@ class FundCollectionObserver
 
         $currentBalance = FundSummary::getBalance();
         FundSummary::updateBalance($currentBalance + $fundCollection->amount);
+
+        // Dispatch job to send dues receipt email
+        dispatch(new SendDuesReceipt($fundCollection));
     }
 
     public function updated(FundCollection $fundCollection): void

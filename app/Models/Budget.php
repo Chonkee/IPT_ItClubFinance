@@ -18,13 +18,10 @@ class Budget extends Model
         'description',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'allocated_amount' => 'decimal:2',
-            'semester' => 'string',
-        ];
-    }
+    protected $casts = [
+        'allocated_amount' => 'decimal:2',
+        'semester' => 'string',
+    ];
 
     public function getSpentAmountAttribute()
     {

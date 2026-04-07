@@ -16,6 +16,9 @@ return new class extends Migration
             $table->string('academic_year');
             $table->enum('semester', ['1', '2']);
             $table->decimal('allocated_amount', 10, 2);
+            $table->string('category');
+            $table->string('period')->default('annual');
+            $table->text('description')->nullable();
             $table->timestamps();
 
             $table->unique(['academic_year', 'semester']);

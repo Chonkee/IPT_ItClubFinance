@@ -28,7 +28,7 @@
                             <option value="">Select member...</option>
                             @foreach($members ?? [] as $member)
                                 <option value="{{ $member->id }}" {{ old('member_id') == $member->id ? 'selected' : '' }}>
-                                    {{ $member->name }} ({{ $member->member_id ?? 'ID-' . $member->id }})
+                                    {{ optional($member->user)->name ?? 'Member #' . $member->id }}
                                 </option>
                             @endforeach
                         </select>

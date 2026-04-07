@@ -20,14 +20,11 @@ class FundCollection extends Model
         'collected_at',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'amount' => 'decimal:2',
-            'type' => 'string',
-            'collected_at' => 'datetime',
-        ];
-    }
+    protected $casts = [
+        'amount' => 'decimal:2',
+        'type' => 'string',
+        'collected_at' => 'datetime',
+    ];
 
     public function member()
     {

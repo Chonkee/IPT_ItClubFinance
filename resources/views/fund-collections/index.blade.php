@@ -66,7 +66,7 @@
                                 <input type="checkbox" class="rounded border-gray-300">
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                                {{ $collection->collection_date->format('M d, Y') }}
+                                {{ optional($collection->collected_at)->format('M d, Y') ?? 'N/A' }}
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <div class="text-sm font-medium text-gray-900">
@@ -96,6 +96,10 @@
                                 <a href="{{ route('members.show', $collection->member) }}" class="text-indigo-600 hover:text-indigo-900">View Member</a>
                                 <a href="{{ route('fund-collections.edit', $collection) }}" class="text-blue-600 hover:text-blue-900">Edit</a>
                                 <button onclick="confirmDelete({{ $collection->id }})" class="text-red-600 hover:text-red-900">Delete</button>
+                                <form id="delete-form-{{ $collection->id }}" action="{{ route('fund-collections.destroy', $collection) }}" method="POST" class="hidden">
+                                    @csrf
+                                    @method('DELETE')
+                                </form>
                             </td>
                         </tr>
                     @empty
@@ -120,7 +124,8 @@
 <script>
 function confirmDelete(id) {
     if (confirm('Delete this collection record?')) {
-        // Form submission logic
+        const form = document.getElementById('delete-form-' + id);
+        if (form) { form.submit(); }
     }
 }
 </script>

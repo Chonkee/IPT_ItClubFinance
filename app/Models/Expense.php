@@ -20,14 +20,11 @@ class Expense extends Model
         'budget_id',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'amount' => 'decimal:2',
-            'category' => 'string',
-            'expense_date' => 'date',
-        ];
-    }
+    protected $casts = [
+        'amount' => 'decimal:2',
+        'category' => 'string',
+        'expense_date' => 'date',
+    ];
 
     public function approver()
     {

@@ -26,12 +26,10 @@
                         <label for="category" class="block text-sm font-semibold text-gray-700 mb-3">Category <span class="text-red-500">*</span></label>
                         <select id="category" name="category" required class="w-full text-input border-2 focus:border-red-500 focus:ring-red-500 rounded-xl px-4 py-4 text-lg" autofocus>
                             <option value="">Select category...</option>
-                            <option value="utilities" {{ old('category') == 'utilities' ? 'selected' : '' }}>Utilities</option>
                             <option value="supplies" {{ old('category') == 'supplies' ? 'selected' : '' }}>Supplies</option>
-                            <option value="events" {{ old('category') == 'events' ? 'selected' : '' }}>Events</option>
-                            <option value="maintenance" {{ old('category') == 'maintenance' ? 'selected' : '' }}>Maintenance</option>
-                            <option value="subscriptions" {{ old('category') == 'subscriptions' ? 'selected' : '' }}>Subscriptions</option>
-                            <option value="other" {{ old('category') == 'other' ? 'selected' : '' }}>Other</option>
+                            <option value="event" {{ old('category') == 'event' ? 'selected' : '' }}>Event</option>
+                            <option value="misc" {{ old('category') == 'misc' ? 'selected' : '' }}>Miscellaneous</option>
+
                         </select>
                         <x-input-error :messages="$errors->get('category')" class="mt-2" />
                     </div>

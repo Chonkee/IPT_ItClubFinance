@@ -13,12 +13,9 @@ class FundSummary extends Model
         'current_balance',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'current_balance' => 'decimal:2',
-        ];
-    }
+    protected $casts = [
+        'current_balance' => 'decimal:2',
+    ];
 
     public static function updateBalance($balance)
     {

@@ -21,9 +21,9 @@
                 <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
                 <select name="category" class="text-input">
                     <option value="">All Categories</option>
-                    <option value="events" {{ request('category') == 'events' ? 'selected' : '' }}>Events</option>
-                    <option value="utilities" {{ request('category') == 'utilities' ? 'selected' : '' }}>Utilities</option>
                     <option value="supplies" {{ request('category') == 'supplies' ? 'selected' : '' }}>Supplies</option>
+                    <option value="event" {{ request('category') == 'event' ? 'selected' : '' }}>Event</option>
+                    <option value="misc" {{ request('category') == 'misc' ? 'selected' : '' }}>Miscellaneous</option>
                 </select>
             </div>
             <x-primary-button type="submit" class="flex-shrink-0">Filter</x-primary-button>

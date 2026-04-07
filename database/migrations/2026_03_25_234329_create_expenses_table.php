@@ -21,7 +21,7 @@ return new class extends Migration
             $table->date('expense_date');
             $table->timestamps();
 
-            $table->foreignId('budget_id')->constrained('budgets')->onDelete('cascade');
+            $table->foreignId('budget_id')->nullable()->constrained('budgets')->onDelete('cascade');
 
             $table->index(['category', 'expense_date']);
         });

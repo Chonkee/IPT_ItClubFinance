@@ -21,7 +21,7 @@ class FundLogFactory extends Factory
             'model_id' => fake()->numberBetween(1, 100),
             'old_values' => ['amount' => fake()->randomFloat(2, 100, 1000)],
             'new_values' => ['amount' => fake()->randomFloat(2, 100, 1000)],
-            'performed_by' => null,
+            'performed_by' => \App\Models\User::factory(),
         ];
     }
 }
